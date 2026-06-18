@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Таргет-креативы · Сайт + ИИ-разработчик</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800;900&family=Onest:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0b0b10;
+    --paper:#f4f1ea;
+    --brand:#10B5A3;        /* Pirus turquoise (approx — replace with exact brand hex) */
+    --brand-ink:#04231f;
+    --a-bg:#15131a;     /* concept A pain — dark/urgent */
+    --a-acc:#ff3b30;
+    --a-acc2:#ffd23f;
+    --b-bg:#0a2540;     /* concept B offer — trust */
+    --b-acc:#10B5A3;        /* Pirus turquoise */
+    --b-acc2:#ffd23f;
+    --c-bg:#0a1828;     /* concept C ai — telegram night */
+    --c-acc:#2aabee;
+    --c-acc2:#7be0ff;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    background:#0d0d12;
+    color:#e9e6df;
+    font-family:'Onest',sans-serif;
+    padding:48px 32px 96px;
+    background-image:radial-gradient(900px 500px at 80% -10%,rgba(42,171,238,.12),transparent),radial-gradient(700px 500px at -10% 20%,rgba(255,59,48,.10),transparent);
+  }
+  .page-head{max-width:1200px;margin:0 auto 44px;border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:28px}
+  .kicker{font-family:'Unbounded';font-weight:600;letter-spacing:.28em;font-size:12px;text-transform:uppercase;color:#8f8aa3}
+  .page-head h1{font-family:'Unbounded';font-weight:900;font-size:clamp(28px,4vw,46px);line-height:1.02;margin:14px 0 10px;background:linear-gradient(92deg,#fff,#8fd6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .page-head p{max-width:640px;color:#a7a3b5;font-size:15px;line-height:1.6}
+  .legend{display:flex;gap:22px;flex-wrap:wrap;margin-top:20px;font-size:13px;color:#bdb9c9}
+  .legend b{font-family:'Unbounded';font-weight:700}
+  .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:middle}
+
+  .concept{max-width:1200px;margin:0 auto 72px}
+  .concept-bar{display:flex;align-items:baseline;gap:16px;margin-bottom:8px}
+  .concept-bar .tag{font-family:'Unbounded';font-weight:800;font-size:13px;padding:5px 12px;border-radius:999px;color:#0b0b10}
+  .concept-bar h2{font-family:'Unbounded';font-weight:800;font-size:22px}
+  .concept-bar .frame{color:#8f8aa3;font-size:13px}
+  .concept-sub{color:#a7a3b5;font-size:14px;margin-bottom:24px;max-width:760px;line-height:1.55}
+
+  .row{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start}
+  .slot{display:flex;flex-direction:column;gap:10px}
+  .slot .meta{font-size:12px;color:#7f7b8e;font-family:'Unbounded';font-weight:600;letter-spacing:.04em}
+
+  /* ===== creative canvas ===== */
+  .creative{
+    position:relative;overflow:hidden;border-radius:18px;
+    container-type:size;
+    box-shadow:0 24px 60px rgba(0,0,0,.55),0 2px 0 rgba(255,255,255,.04) inset;
+    color:#fff;isolation:isolate;
+  }
+  .f916{width:236px;height:419px}
+  .f45 {width:300px;height:375px}
+  .f11 {width:330px;height:330px}
+
+  .creative .grain{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:.5;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+  .layer{position:absolute;inset:0;z-index:1}
+  .content{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;padding:7cqw 7cqw 8cqw}
+
+  .brand{display:flex;align-items:center;gap:2.4cqw;font-family:'Unbounded';font-weight:800;font-size:3.6cqw;letter-spacing:.02em}
+  .brand .mk{width:6.2cqw;height:6.2cqw;border-radius:30%;display:grid;place-items:center;font-size:3.6cqw;font-weight:900}
+
+  .hook{font-family:'Unbounded';font-weight:900;line-height:1.02;letter-spacing:-.01em;margin-top:auto}
+  .sub{font-weight:500;line-height:1.32;margin-top:3.2cqw;opacity:.92}
+  .chip{display:inline-flex;align-items:center;gap:1.6cqw;align-self:flex-start;font-family:'Unbounded';font-weight:700;border-radius:999px;padding:2.2cqw 3.4cqw;margin-top:4.4cqw}
+  .cta{display:inline-flex;align-items:center;gap:2cqw;align-self:flex-start;font-family:'Unbounded';font-weight:800;border-radius:999px;padding:3cqw 5cqw;margin-top:4.6cqw}
+  .cta .arr{transition:transform .3s}
+
+  /* type scale per format via cqw already responsive; tune hook size */
+  .f916 .hook{font-size:9.6cqw}
+  .f45  .hook{font-size:8.4cqw}
+  .f11  .hook{font-size:8cqw}
+  .f916 .sub,.f45 .sub,.f11 .sub{font-size:3.5cqw}
+  .f916 .chip,.f916 .cta{font-size:3.3cqw}
+  .f45 .chip,.f45 .cta,.f11 .chip,.f11 .cta{font-size:3cqw}
+
+  /* ---------- Concept A : PAIN ---------- */
+  .A .layer{background:
+    radial-gradient(120% 80% at 100% 0%,rgba(255,59,48,.30),transparent 60%),
+    linear-gradient(160deg,#1c1822,#15131a 60%,#0e0c12);}
+  .A .strike{position:absolute;z-index:1;inset:0;background:
+    repeating-linear-gradient(125deg,transparent 0 38px,rgba(255,59,48,.05) 38px 39px);}
+  .A .brand .mk{background:var(--brand);color:var(--brand-ink)}
+  .A .hook{color:#fff}
+  .A .hook em{font-style:normal;color:var(--a-acc);position:relative}
+  .A .hook em::after{content:"";position:absolute;left:-2%;right:-2%;top:48%;height:.14em;background:var(--a-acc);transform:rotate(-2deg);border-radius:2px}
+  .A .sub{color:#d8d3e0}
+  .A .chip{background:rgba(255,210,63,.14);color:var(--a-acc2);border:1px solid rgba(255,210,63,.4)}
+  .A .cta{background:var(--a-acc);color:#fff;box-shadow:0 8px 24px rgba(255,59,48,.4)}
+
+  /* ---------- Concept B : OFFER ---------- */
+  .B .layer{background:
+    radial-gradient(130% 90% at 0% 100%,rgba(25,195,125,.28),transparent 55%),
+    linear-gradient(155deg,#0d2c4d,#0a2540 55%,#071a30);}
+  .B .rings{position:absolute;z-index:1;right:-30%;top:-20%;width:90%;aspect-ratio:1;border-radius:50%;
+    background:conic-gradient(from 200deg,rgba(255,210,63,.18),transparent 40%);filter:blur(2px)}
+  .B .brand .mk{background:var(--b-acc);color:#06281a}
+  .B .badge2d{position:absolute;z-index:2;top:7cqw;right:7cqw;width:20cqw;height:20cqw;border-radius:50%;
+    background:var(--b-acc2);color:#1a1300;display:grid;place-content:center;text-align:center;
+    font-family:'Unbounded';font-weight:900;line-height:.95;transform:rotate(8deg);box-shadow:0 6px 18px rgba(0,0,0,.35)}
+  .B .badge2d .big{font-size:7.5cqw}
+  .B .badge2d .sm{font-size:2.6cqw;letter-spacing:.05em}
+  .B .hook{color:#fff}
+  .B .hook em{font-style:normal;color:var(--b-acc2)}
+  .B .sub{color:#cfe6dd}
+  .B .chip{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.22)}
+  .B .cta{background:var(--b-acc);color:#06281a;box-shadow:0 8px 24px rgba(25,195,125,.4)}
+
+  /* ---------- Concept C : AI / VOICE ---------- */
+  .C .layer{background:
+    radial-gradient(120% 80% at 70% -10%,rgba(42,171,238,.4),transparent 55%),
+    linear-gradient(165deg,#0d2138,#0a1828 60%,#06101c);}
+  .C .grid{position:absolute;z-index:1;inset:0;opacity:.5;
+    background-image:linear-gradient(rgba(123,224,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(123,224,255,.07) 1px,transparent 1px);
+    background-size:9cqw 9cqw;mask-image:linear-gradient(to bottom,transparent,#000 30%,#000 70%,transparent)}
+  .C .brand .mk{background:var(--brand);color:var(--brand-ink)}
+  .C .bubble{position:absolute;z-index:2;top:18cqw;left:7cqw;right:9cqw;
+    background:linear-gradient(135deg,#2aabee,#1f8fd0);border-radius:5cqw 5cqw 5cqw 1.2cqw;
+    padding:3.4cqw 4cqw;display:flex;align-items:center;gap:3cqw;box-shadow:0 10px 30px rgba(42,171,238,.35)}
+  .C .bubble .play{width:8.5cqw;height:8.5cqw;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;flex:none}
+  .C .bubble .play span{width:0;height:0;border-left:3cqw solid #fff;border-top:1.9cqw solid transparent;border-bottom:1.9cqw solid transparent;margin-left:.8cqw}
+  .C .wave{display:flex;align-items:center;gap:1cqw;height:8cqw;flex:1}
+  .C .wave i{display:block;width:.9cqw;border-radius:2px;background:rgba(255,255,255,.85);animation:vw 1.1s ease-in-out infinite}
+  .C .bubble .time{font-size:2.6cqw;font-weight:700;opacity:.9}
+  @keyframes vw{0%,100%{height:18%}50%{height:90%}}
+  .C .hook{color:#fff}
+  .C .hook em{font-style:normal;color:var(--c-acc2)}
+  .C .sub{color:#bfe3f5}
+  .C .chip{background:rgba(42,171,238,.16);color:var(--c-acc2);border:1px solid rgba(42,171,238,.45)}
+  .C .cta{background:var(--c-acc);color:#04141f;box-shadow:0 8px 24px rgba(42,171,238,.45)}
+
+  /* ad copy card */
+  .copy{flex:1;min-width:300px;max-width:380px;background:#15151c;border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:22px}
+  .copy h4{font-family:'Unbounded';font-weight:700;font-size:13px;color:#8fd6ff;letter-spacing:.06em;text-transform:uppercase;margin-bottom:14px}
+  .copy .lbl{font-size:11px;color:#7f7b8e;font-family:'Unbounded';font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin:14px 0 5px}
+  .copy p{font-size:14px;line-height:1.55;color:#d9d5e2}
+  .copy .btn{display:inline-block;margin-top:6px;font-family:'Unbounded';font-weight:700;font-size:12px;background:#2aabee;color:#04141f;padding:7px 14px;border-radius:8px}
+  .foot{max-width:1200px;margin:40px auto 0;color:#7f7b8e;font-size:13px;line-height:1.6;border-top:1px solid rgba(255,255,255,.08);padding-top:24px}
+  .foot b{color:#bdb9c9;font-family:'Unbounded'}
+</style>
+</head>
+<body>
+
+<header class="page-head">
+  <div class="kicker">Pirus agency · Таргет Meta / Instagram · РБ</div>
+  <h1>Сайт за 2 дня + ИИ-разработчик</h1>
+  <p>9 макетов под холодный таргет на локальный малый бизнес: 3 концепции × 3 формата (Stories 9:16, Лента 4:5, Лента 1:1). Каждая концепция — отдельный угол для A/B-теста. Тексты объявлений — справа от макетов.</p>
+  <div class="legend">
+    <span><span class="dot" style="background:#ff3b30"></span><b>A.</b> Боль — зависимость от подрядчика</span>
+    <span><span class="dot" style="background:#19c37d"></span><b>B.</b> Выгода — сайт за 2 дня</span>
+    <span><span class="dot" style="background:#2aabee"></span><b>C.</b> ИИ-фишка — правки голосовыми</span>
+  </div>
+</header>
+
+<!-- ============ CONCEPT A ============ -->
+<section class="concept A">
+  <div class="concept-bar">
+    <span class="tag" style="background:#ff3b30;color:#fff">A</span>
+    <h2>Боль · PAS</h2>
+    <span class="frame">Хук бьёт в боль: «снова платить и ждать за каждую правку»</span>
+  </div>
+  <p class="concept-sub">Угол для тех, у кого сайт уже есть, но они мучаются с подрядчиком. Агитируем боль → даём решение (свой ИИ-разработчик).</p>
+  <div class="row">
+
+    <div class="slot"><span class="meta">Stories 9:16 · 1080×1920</span>
+      <div class="creative f916 A"><div class="layer"></div><div class="strike"></div><div class="grain"></div>
+        <div class="content">
+          <div class="brand"><span class="mk">P</span>Pirus<span style="opacity:.5;font-weight:400">·agency</span></div>
+          <div class="hook">Правка на&nbsp;сайте&nbsp;— снова <em>платить и&nbsp;ждать</em> неделю?</div>
+          <div class="sub">Хватит зависеть от агентств. Получи сайт со своим ИИ-разработчиком — и правь его сам.</div>
+          <div class="chip">⚡ Сайт за 2 дня</div>
+          <div class="cta">Так больше не надо <span class="arr">→</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slot"><span class="meta">Лента 4:5 · 1080×1350</span>
+      <div class="creative f45 A"><div class="layer"></div><div class="strike"></div><div class="grain"></div>
+        <div class="content">
+          <div class="brand"><span class="mk">P</span>Pirus<span style="opacity:.5;font-weight:400">·agency</span></div>
+          <div class="hook">За каждую правку&nbsp;— <em>отдельный счёт?</em></div>
+          <div class="sub">Сайт + личный ИИ-разработчик. Меняешь текст, цены, фото — голосовым в телеграм.</div>
+          <div class="chip">⚡ Сайт за 2 дня</div>
+          <div class="cta">Хочу так <span class="arr">→</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slot"><span class="meta">Лента 1:1 · 1080×1080</span>
+      <div class="creative f11 A"><div class="layer"></div><div class="strike"></div><div class="grain"></div>
+        <div class="content">
+          <div class="brand"><span class="mk">P</span>Pirus<span style="opacity:.5;font-weight:400">·agency</span></div>
+          <div class="hook">Сайт, который <em>не&nbsp;держит</em> тебя в&nbsp;заложниках</div>
+          <div class="sub">Свой ИИ-разработчик правит всё за минуты. Без агентств.</div>
+          <div class="cta">Узнать <span class="arr">→</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="copy">
+      <h4>Текст объявления · A</h4>
+      <div class="lbl">Основной текст</div>
+      <p>Каждая мелкая правка на сайте — это снова письмо подрядчику, ожидание и счёт? 🙄<br><br>Мы делаем по-другому: сайт под ключ за 2 дня, а вместе с ним вы получаете личного ИИ-разработчика. Поменять текст, цену, добавить акцию — просто отправьте голосовое в телеграм. Готово за минуты.<br><br>Никаких агентств и ожиданий. Сайт работает на вас, а не наоборот.</p>
+      <div class="lbl">Заголовок</div>
+      <p>Сайт + ИИ-разработчик. Правки — голосовым</p>
+      <div class="lbl">Кнопка</div>
+      <span class="btn">Подробнее</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONCEPT B ============ -->
+<section class="concept B">
+  <div class="concept-bar">
+    <span class="tag" style="background:#19c37d;color:#06281a">B</span>
+    <h2>Выгода · Benefit-first</h2>
+    <span class="frame">Хук — главный оффер в лоб: скорость + подарок</span>
+  </div>
+  <p class="concept-sub">Угол для тех, у кого сайта нет вообще. Простое сильное обещание: за 2 дня, под ключ, с ИИ-агентом в подарок.</p>
+  <div class="row">
+
+    <div class="slot"><span class="meta">Stories 9:16 · 1080×1920</span>
+      <div class="creative f916 B"><div class="layer"></div><div class="rings"></div><div class="grain"></div>
+        <div class="badge2d"><span class="big">2</span><span class="sm">ДНЯ</span></div>
+        <div class="content">
+          <div class="brand"><span class="mk">P</span>Pirus<span style="opacity:.5;font-weight:400">·agency</span></div>
+          <div class="hook">Сайт для&nbsp;вашего бизнеса <em>за&nbsp;2&nbsp;дня</em></div>
+          <div class="sub">Под ключ + личный ИИ-разработчик в подарок. Правьте сайт сами — голосовым в телеграм.</div>
+          <div class="chip">🎁 Агент в подарок</div>
+          <div class="cta">Получить сайт <span class="arr">→</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slot"><span class="meta">Лента 4:5 · 1080×1350</span>
+      <div class="creative f45 B"><div class="layer"></div><div class="rings"></div><div class="grain"></div>
+        <div class="badge2d"><span class="big">2</span><span class="sm">ДНЯ</span></div>
+        <div class="content">
+          <div class="brand"><span class="mk">P</span>Pirus<span style="opacity:.5;font-weight:400">·agency</span></div>
+          <div class="hook">Готовый сайт <em>за&nbsp;2&nbsp;дня</em></div>
+          <div class="sub">Под ключ + ИИ-разработчик в подарок. Дальше правите сами, без подрядчиков.</div>
+          <div class="chip">🎁 Агент в подарок</div>
+          <div class="cta">Получить сайт <span class="arr">→</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slot"><span class="meta">Лента 1:1 · 1080×1080</span>
+      <div class="creative f11 B"><div class="layer"></div><div class="rings"></div><div class="grain"></div>
+        <div class="badge2d"><span class="big">2</span><span class="sm">ДНЯ</span></div>
+        <div class="content">
+          <div class="brand"><span class="mk">P</span>Pirus<span style="opacity:.5;font-weight:400">·agency</span></div>
+          <div class="hook">Сайт под&nbsp;ключ <em>за&nbsp;2&nbsp;дня</em></div>
+          <div class="sub">+ личный ИИ-разработчик в подарок.</div>
+          <div class="cta">Заказать <span class="arr">→</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="copy">
+      <h4>Текст объявления · B</h4>
+      <div class="lbl">Основной текст</div>
+      <p>Нужен сайт для бизнеса, но нет времени на месяцы разработки? ⚡<br><br>Сделаем сайт под ключ за 2 дня. А чтобы вы больше не зависели от подрядчиков — дарим личного ИИ-разработчика: меняйте тексты, цены и фото сами, просто отправьте голосовое в телеграм.<br><br>📍 Работаем с локальным бизнесом. Покажем демо вашего будущего сайта ещё до оплаты.</p>
+      <div class="lbl">Заголовок</div>
+      <p>Сайт за 2 дня + ИИ-разработчик в подарок</p>
+      <div class="lbl">Кнопка</div>
+      <span class="btn">Получить предложение</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONCEPT C ============ -->
+<section class="concept C">
+  <div class="concept-bar">
+    <span class="tag" style="background:#2aabee;color:#04141f">C</span>
+    <h2>ИИ-фишка · Curiosity</h2>
+    <span class="frame">Хук — необычная механика: «отправил голосовое — сайт изменился»</span>
+  </div>
+  <p class="concept-sub">Угол на любопытство и уникальность. Показываем главный дифференциатор — голосовое управление сайтом через телеграм. Останавливает скролл.</p>
+  <div class="row">
+
+    <div class="slot"><span class="meta">Stories 9:16 · 1080×1920</span>
+      <div class="creative f916 C"><div class="layer"></div><div class="grid"></div><div class="grain"></div>
+        <div class="bubble"><div class="play"><span></span></div>
+          <div class="wave"><i style="animation-delay:0s"></i><i style="animation-delay:.1s"></i><i style="animation-delay:.25s"></i><i style="animation-delay:.15s"></i><i style="animation-delay:.3s"></i><i style="animation-delay:.05s"></i><i style="animation-delay:.2s"></i><i style="animation-delay:.35s"></i><i style="animation-delay:.12s"></i><i style="animation-delay:.28s"></i></div>
+          <span class="time">0:06</span></div>
+        <div class="content">
+          <div class="brand"><span class="mk">P</span>Pirus<span style="opacity:.5;font-weight:400">·agency</span></div>
+          <div class="hook">Отправил голосовое&nbsp;— <em>сайт изменился</em></div>
+          <div class="sub">Первый сайт, который меняется по голосовому в телеграм. ИИ-разработчик — в подарок к сайту.</div>
+          <div class="chip">🎙 Правки голосовыми</div>
+          <div class="cta">Показать как <span class="arr">→</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slot"><span class="meta">Лента 4:5 · 1080×1350</span>
+      <div class="creative f45 C"><div class="layer"></div><div class="grid"></div><div class="grain"></div>
+        <div class="bubble"><div class="play"><span></span></div>
+          <div class="wave"><i style="animation-delay:0s"></i><i style="animation-delay:.1s"></i><i style="animation-delay:.25s"></i><i style="animation-delay:.15s"></i><i style="animation-delay:.3s"></i><i style="animation-delay:.05s"></i><i style="animation-delay:.2s"></i><i style="animation-delay:.35s"></i></div>
+          <span class="time">0:06</span></div>
+        <div class="content">
+          <div class="brand"><span class="mk">P</span>Pirus<span style="opacity:.5;font-weight:400">·agency</span></div>
+          <div class="hook">Правь сайт <em>голосовыми</em></div>
+          <div class="sub">Отправил голосовое в телеграм — и текст, цена или фото на сайте обновились. Без кода и подрядчиков.</div>
+          <div class="chip">🎙 ИИ-разработчик</div>
+          <div class="cta">Показать как <span class="arr">→</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slot"><span class="meta">Лента 1:1 · 1080×1080</span>
+      <div class="creative f11 C"><div class="layer"></div><div class="grid"></div><div class="grain"></div>
+        <div class="content" style="justify-content:flex-end">
+          <div class="brand" style="position:absolute;top:7cqw;left:7cqw"><span class="mk">P</span>Pirus<span style="opacity:.5;font-weight:400">·agency</span></div>
+          <div class="bubble" style="position:static;margin-bottom:auto;margin-top:14cqw"><div class="play"><span></span></div>
+            <div class="wave"><i style="animation-delay:0s"></i><i style="animation-delay:.1s"></i><i style="animation-delay:.25s"></i><i style="animation-delay:.15s"></i><i style="animation-delay:.3s"></i><i style="animation-delay:.05s"></i></div>
+            <span class="time">0:06</span></div>
+          <div class="hook">Сайт, которым рулишь <em>голосовыми</em></div>
+          <div class="cta">Показать <span class="arr">→</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="copy">
+      <h4>Текст объявления · C</h4>
+      <div class="lbl">Основной текст</div>
+      <p>А что, если менять сайт можно голосовым в телеграм? 🎙<br><br>Вы получаете сайт под ключ + личного ИИ-разработчика прямо в телеграм. Отправили голосовое: «поменяй цены», «добавь акцию на выходные», «замени фото» — и сайт обновился за минуты. Без кода, без агентств, без ожидания.<br><br>Это первый сайт, который меняется по голосовому. Показать, как это работает?</p>
+      <div class="lbl">Заголовок</div>
+      <p>Правьте сайт голосовыми в телеграм</p>
+      <div class="lbl">Кнопка</div>
+      <span class="btn">Смотреть демо</span>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <p><b>Как тестировать:</b> запусти 3 концепции (A/B/C) как отдельные группы объявлений на один и тот же оффер и лендинг. Сначала формат Stories 9:16 (самый дешёвый охват в РБ). Победившую концепцию докручивай в 4:5 и 1:1.<br>
+  <b>Что замеряем:</b> CTR и стоимость лида по каждой концепции → лучшую масштабируем.<br>
+  <b>Бренд:</b> Pirus agency, бирюзовый ≈ #10B5A3 (рабочий). Пришли точный фирменный hex и файл логотипа — подставлю один в один.</p>
+</footer>
+
+</body>
+</html>

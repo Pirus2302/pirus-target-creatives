@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pirus · Таргет-креативы — выбор версии</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800;900&family=Onest:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--teal:#10B5A3;--teal-dk:#0B7A6E}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{min-height:100vh;background:#0d0d12;color:#e9e6df;font-family:'Onest',sans-serif;
+    padding:56px 24px 80px;
+    background-image:radial-gradient(900px 520px at 82% -8%,rgba(16,181,163,.16),transparent),radial-gradient(680px 480px at -8% 30%,rgba(42,171,238,.10),transparent);}
+  .wrap{max-width:1000px;margin:0 auto}
+  .kicker{font-family:'Unbounded';font-weight:600;letter-spacing:.28em;font-size:12px;text-transform:uppercase;color:#10B5A3}
+  h1{font-family:'Unbounded';font-weight:900;font-size:clamp(30px,5vw,52px);line-height:1.02;margin:14px 0 14px;
+    background:linear-gradient(92deg,#fff,#5fe6d3);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{max-width:680px;color:#a7a3b5;font-size:16px;line-height:1.65;margin-bottom:14px}
+  .note{max-width:720px;background:rgba(16,181,163,.08);border:1px solid rgba(16,181,163,.3);border-radius:14px;
+    padding:16px 20px;color:#cfe9e4;font-size:14px;line-height:1.6;margin-bottom:40px}
+  .note b{font-family:'Unbounded';font-weight:700;color:#7be8d8}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  @media(max-width:720px){.cards{grid-template-columns:1fr}}
+  .card{position:relative;display:block;text-decoration:none;color:inherit;border-radius:20px;overflow:hidden;
+    border:1px solid rgba(255,255,255,.1);background:#15151c;padding:30px 28px 26px;transition:transform .25s,border-color .25s,box-shadow .25s}
+  .card:hover{transform:translateY(-4px);border-color:rgba(16,181,163,.55);box-shadow:0 24px 60px rgba(0,0,0,.5)}
+  .card .v{font-family:'Unbounded';font-weight:800;font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+    display:inline-block;padding:5px 12px;border-radius:999px;margin-bottom:18px}
+  .v1 .v{background:rgba(255,255,255,.08);color:#cdd6e6;border:1px solid rgba(255,255,255,.18)}
+  .v2 .v{background:var(--teal);color:#04231f}
+  .card h2{font-family:'Unbounded';font-weight:800;font-size:22px;line-height:1.1;margin-bottom:10px}
+  .card p{color:#a7a3b5;font-size:14px;line-height:1.55;margin-bottom:18px;min-height:66px}
+  .card .meta{font-size:12px;color:#7f7b8e;margin-bottom:18px}
+  .card .go{font-family:'Unbounded';font-weight:800;font-size:14px;color:var(--teal);display:inline-flex;align-items:center;gap:8px}
+  .card:hover .go .arr{transform:translateX(4px)}
+  .go .arr{transition:transform .25s}
+  .badge2{position:absolute;top:0;right:0;background:var(--teal);color:#04231f;font-family:'Unbounded';font-weight:800;
+    font-size:11px;letter-spacing:.06em;padding:6px 14px;border-bottom-left-radius:12px}
+  .foot{max-width:1000px;margin:44px auto 0;color:#7f7b8e;font-size:13px;line-height:1.65;border-top:1px solid rgba(255,255,255,.08);padding-top:22px}
+  .foot b{color:#bdb9c9;font-family:'Unbounded'}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">Pirus agency · Таргет Meta / Instagram · РБ</div>
+  <h1>Креативы для таргета — 2 версии</h1>
+  <p class="lead">Два варианта позиционирования одного оффера. Каждая версия — это 3 концепции (A/B/C) × 3 формата (Stories 9:16, Лента 4:5, Лента 1:1) с готовыми текстами объявлений.</p>
+  <div class="note"><b>Маркетологу:</b> открой обе версии и сравни подачу. Версии можно протестировать друг против друга — одна делает упор на «личного ИИ-разработчика» (проще для холодной аудитории), вторая — на «целую ИИ-команду» (выше ценность, но сложнее месседж). Запускаем как отдельные кампании и смотрим, где ниже стоимость лида.</div>
+
+  <div class="cards">
+    <a class="card v1" href="v1/index.html">
+      <span class="v">Версия 1</span>
+      <h2>Сайт + ИИ-разработчик</h2>
+      <p>Упор на одного агента: «правь сайт голосовыми в телеграм, без агентств». Простой и понятный месседж для холодного трафика.</p>
+      <div class="meta">9 макетов · 3 концепции × 3 формата</div>
+      <span class="go">Открыть версию 1 <span class="arr">→</span></span>
+    </a>
+
+    <a class="card v2" href="v2/index.html">
+      <span class="badge2">Актуальная</span>
+      <span class="v">Версия 2</span>
+      <h2>Сайт + ИИ-команда</h2>
+      <p>Упор на 4 специалистов (копирайтер, разработчик, SEO, дизайнер): «целый отдел за цену одного». Выше ценность и чек.</p>
+      <div class="meta">9 макетов · 3 концепции × 3 формата</div>
+      <span class="go">Открыть версию 2 <span class="arr">→</span></span>
+    </a>
+  </div>
+
+  <div class="foot">
+    <b>Бренд:</b> Pirus agency, бирюзовый ≈ #10B5A3 (рабочий). <b>Форматы:</b> Stories 9:16 — главный для холодного таргета (дешёвый охват), Лента 4:5 / 1:1 — для победившей концепции.<br>
+    <b>Тех. примечание:</b> для корректного отображения нужен интернет (подгружаются шрифты). Анимация звуковой дорожки в концепции C — это часть креатива.
+  </div>
+</div>
+</body>
+</html>
