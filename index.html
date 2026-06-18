@@ -21,8 +21,7 @@
   .note{max-width:720px;background:rgba(16,181,163,.08);border:1px solid rgba(16,181,163,.3);border-radius:14px;
     padding:16px 20px;color:#cfe9e4;font-size:14px;line-height:1.6;margin-bottom:40px}
   .note b{font-family:'Unbounded';font-weight:700;color:#7be8d8}
-  .cards{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-  @media(max-width:720px){.cards{grid-template-columns:1fr}}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:22px}
   .card{position:relative;display:block;text-decoration:none;color:inherit;border-radius:20px;overflow:hidden;
     border:1px solid rgba(255,255,255,.1);background:#15151c;padding:30px 28px 26px;transition:transform .25s,border-color .25s,box-shadow .25s}
   .card:hover{transform:translateY(-4px);border-color:rgba(16,181,163,.55);box-shadow:0 24px 60px rgba(0,0,0,.5)}
@@ -47,7 +46,7 @@
   <div class="kicker">Pirus agency · Таргет Meta / Instagram · РБ</div>
   <h1>Креативы для таргета — 2 версии</h1>
   <p class="lead">Два варианта позиционирования одного оффера. Каждая версия — это 3 концепции (A/B/C) × 3 формата (Stories 9:16, Лента 4:5, Лента 1:1) с готовыми текстами объявлений.</p>
-  <div class="note"><b>Маркетологу:</b> открой обе версии и сравни подачу. Версии можно протестировать друг против друга — одна делает упор на «личного ИИ-разработчика» (проще для холодной аудитории), вторая — на «целую ИИ-команду» (выше ценность, но сложнее месседж). Запускаем как отдельные кампании и смотрим, где ниже стоимость лида.</div>
+  <div class="note"><b>Маркетологу:</b> здесь два теста. <b>Тест 1 — позиционирование:</b> «ИИ-разработчик» (проще для холодной аудитории) против «ИИ-команда» (выше ценность, сложнее месседж). <b>Тест 2 — цена в креативе:</b> версия «ИИ-команда» есть с ценой («от $199/мес») и без неё — проверяем, цена цепляет или отпугивает. Запускаем как отдельные группы объявлений и смотрим, где ниже стоимость лида.</div>
 
   <div class="cards">
     <a class="card v1" href="v1/index.html">
@@ -60,11 +59,19 @@
 
     <a class="card v2" href="v2/index.html">
       <span class="badge2">Актуальная</span>
-      <span class="v">Версия 2</span>
-      <h2>Сайт + ИИ-команда</h2>
-      <p>Упор на 4 специалистов (копирайтер, разработчик, SEO, дизайнер): «целый отдел за цену одного». Выше ценность и чек.</p>
+      <span class="v">Версия 2 · без цены</span>
+      <h2>ИИ-команда — без цены</h2>
+      <p>4 специалиста (копирайтер, разработчик, SEO, дизайнер): «целый отдел за цену одного». Без сумм в креативе.</p>
       <div class="meta">9 макетов · 3 концепции × 3 формата</div>
-      <span class="go">Открыть версию 2 <span class="arr">→</span></span>
+      <span class="go">Открыть без цены <span class="arr">→</span></span>
+    </a>
+
+    <a class="card v2" href="v2-price/index.html">
+      <span class="v">Версия 2 · с ценой</span>
+      <h2>ИИ-команда — с ценой</h2>
+      <p>Та же команда-версия, но с ценовым якорем «Команда от $199/мес» на каждом макете. Тест: цена в креативе.</p>
+      <div class="meta">9 макетов · 3 концепции × 3 формата</div>
+      <span class="go">Открыть с ценой <span class="arr">→</span></span>
     </a>
   </div>
 
